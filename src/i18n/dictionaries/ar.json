@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "shop": "المتجر",
+    "cart": "السلة",
+    "account": "حسابي",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "admin": "لوحة التحكم"
+  },
+  "home": {
+    "hero": {
+      "title": "اكتشف مذاق التمور المغربية الأصيلة",
+      "subtitle": "تمور مغربية مختارة بعناية، بجودة عالية تصل إلى باب منزلك.",
+      "shopNow": "تسوق الآن",
+      "discoverProducts": "اكتشف منتجاتنا"
+    },
+    "featured": { "title": "منتجات مميزة" },
+    "categories": { "title": "تصنيفات التمور" },
+    "whyUs": {
+      "title": "لماذا تختارنا",
+      "quality": "جودة مختارة",
+      "moroccan": "منتجات مغربية",
+      "packaging": "تغليف بعناية",
+      "delivery": "توصيل موثوق"
+    },
+    "testimonials": { "title": "آراء عملائنا" },
+    "newsletter": {
+      "title": "اشترك في نشرتنا البريدية",
+      "subtitle": "كن أول من يعلم بالعروض والمنتجات الجديدة",
+      "placeholder": "بريدك الإلكتروني",
+      "submit": "اشتراك"
+    }
+  },
+  "products": {
+    "addToCart": "أضف إلى السلة",
+    "outOfStock": "غير متوفر",
+    "inStock": "متوفر",
+    "quantity": "الكمية",
+    "weight": "الوزن",
+    "relatedProducts": "منتجات ذات صلة",
+    "description": "الوصف",
+    "reviews": "التقييمات"
+  },
+  "cart": {
+    "title": "سلة التسوق",
+    "empty": "سلتك فارغة",
+    "subtotal": "المجموع الفرعي",
+    "delivery": "رسوم التوصيل",
+    "total": "المجموع الكلي",
+    "checkout": "إتمام الشراء",
+    "remove": "إزالة",
+    "clear": "إفراغ السلة"
+  },
+  "checkout": {
+    "title": "إتمام الطلب",
+    "customerInfo": "معلومات العميل",
+    "fullName": "الاسم الكامل",
+    "phone": "رقم الهاتف",
+    "email": "البريد الإلكتروني",
+    "address": "العنوان",
+    "city": "المدينة",
+    "postalCode": "الرمز البريدي",
+    "country": "البلد",
+    "paymentMethod": "طريقة الدفع",
+    "cashOnDelivery": "الدفع عند الاستلام",
+    "placeOrder": "تأكيد الطلب",
+    "orderSummary": "ملخص الطلب"
+  },
+  "orders": {
+    "myOrders": "طلباتي",
+    "orderNumber": "رقم الطلب",
+    "status": "الحالة",
+    "date": "التاريخ",
+    "total": "المجموع"
+  },
+  "errors": {
+    "generic": "حدث خطأ ما. الرجاء المحاولة مرة أخرى.",
+    "notFound": "الصفحة غير موجودة",
+    "unauthorized": "الرجاء تسجيل الدخول للمتابعة"
+  }
+}

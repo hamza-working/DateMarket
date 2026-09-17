@@ -1,0 +1,137 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getProductBySlug, getRelatedProducts } from "@/lib/services/product-service";
+import { ProductCard } from "@/components/store/product-card";
+import { ProductQuantitySelector } from "@/components/store/product-quantity-selector";
+import { Badge } from "@/components/ui/badge";
+import { formatMoney, toNumber } from "@/lib/utils/money";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) return { title: "المنتج غير موجود" };
+
+  return {
+    title: product.name,
+    description: product.description.slice(0, 160),
+    openGraph: {
+      title: product.name,
+      description: product.description.slice(0, 160),
+      images: [product.image],
+    },
+  };
+}
+
+export default async function ProductPage({ params }: Props) {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+
+  if (!product || !product.active) notFound();
+
+  const related = await getRelatedProducts(product.categoryId, product.id);
+  const gallery = [product.image, ...product.images].filter(Boolean);
+  const inStock = product.stock > 0;
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: gallery,
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "MAD",
+      price: toNumber(product.price),
+      availability: inStock
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+    },
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+
+      <nav className="mb-6 text-sm text-stone-500" aria-label="مسار التصفح">
+        <Link href="/shop" className="hover:text-amber-800">المتجر</Link>
+        <span className="mx-2">/</span>
+        <Link href={`/categories/${product.category.slug}`} className="hover:text-amber-800">
+          {product.category.name}
+        </Link>
+      </nav>
+
+      <div className="grid gap-10 lg:grid-cols-2">
+        <div className="flex flex-col gap-4">
+          <div className="relative aspect-square overflow-hidden rounded-2xl bg-stone-100">
+            <Image src={gallery[0]} alt={product.name} fill priority className="object-cover" />
+          </div>
+          {gallery.length > 1 && (
+            <div className="grid grid-cols-4 gap-3">
+              {gallery.slice(1).map((img, i) => (
+                <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-stone-100">
+                  <Image src={img} alt={`${product.name} ${i + 2}`} fill className="object-cover" />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-5">
+          <div>
+            <Badge variant="neutral">{product.category.name}</Badge>
+            <h1 className="mt-3 text-3xl font-bold text-stone-900">{product.name}</h1>
+          </div>
+
+          <p className="text-3xl font-semibold text-amber-800">{formatMoney(product.price)}</p>
+
+          <div className="flex items-center gap-3 text-sm">
+            <span className="text-stone-500">الوزن: {product.weight}</span>
+            <span className="text-stone-300">|</span>
+            {inStock ? (
+              <Badge variant="success">متوفر ({product.stock})</Badge>
+            ) : (
+              <Badge variant="danger">غير متوفر</Badge>
+            )}
+          </div>
+
+          <p className="leading-relaxed text-stone-600">{product.description}</p>
+
+          <ProductQuantitySelector
+            product={{
+              productId: product.id,
+              name: product.name,
+              slug: product.slug,
+              image: product.image,
+              price: toNumber(product.price),
+              weight: product.weight,
+              maxStock: product.stock,
+            }}
+          />
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <section className="mt-16">
+          <h2 className="mb-6 text-2xl font-bold text-stone-900">منتجات ذات صلة</h2>
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+            {related.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="mt-16 border-t border-stone-200 pt-10">
+        <h2 className="mb-4 text-2xl font-bold text-stone-900">التقييمات</h2>
+        <p className="text-stone-500">لا توجد تقييمات بعد لهذا المنتج. سيتم تفعيل خاصية التقييمات قريبًا.</p>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "shop": "Boutique",
+    "cart": "Panier",
+    "account": "Mon compte",
+    "login": "Connexion",
+    "register": "Créer un compte",
+    "logout": "Déconnexion",
+    "admin": "Tableau de bord"
+  },
+  "home": {
+    "hero": {
+      "title": "Découvrez le goût authentique des dattes marocaines",
+      "subtitle": "Des dattes marocaines sélectionnées avec soin, livrées à votre porte.",
+      "shopNow": "Acheter maintenant",
+      "discoverProducts": "Découvrir nos produits"
+    },
+    "featured": { "title": "Produits en vedette" },
+    "categories": { "title": "Catégories de dattes" },
+    "whyUs": {
+      "title": "Pourquoi nous choisir",
+      "quality": "Qualité sélectionnée",
+      "moroccan": "Produits marocains",
+      "packaging": "Emballage soigné",
+      "delivery": "Livraison fiable"
+    },
+    "testimonials": { "title": "Avis clients" },
+    "newsletter": {
+      "title": "Abonnez-vous à notre newsletter",
+      "subtitle": "Soyez le premier informé des offres et nouveautés",
+      "placeholder": "Votre e-mail",
+      "submit": "S'abonner"
+    }
+  },
+  "products": {
+    "addToCart": "Ajouter au panier",
+    "outOfStock": "Rupture de stock",
+    "inStock": "En stock",
+    "quantity": "Quantité",
+    "weight": "Poids",
+    "relatedProducts": "Produits similaires",
+    "description": "Description",
+    "reviews": "Avis"
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est vide",
+    "subtotal": "Sous-total",
+    "delivery": "Frais de livraison",
+    "total": "Total",
+    "checkout": "Passer la commande",
+    "remove": "Retirer",
+    "clear": "Vider le panier"
+  },
+  "checkout": {
+    "title": "Commande",
+    "customerInfo": "Informations client",
+    "fullName": "Nom complet",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "address": "Adresse",
+    "city": "Ville",
+    "postalCode": "Code postal",
+    "country": "Pays",
+    "paymentMethod": "Mode de paiement",
+    "cashOnDelivery": "Paiement à la livraison",
+    "placeOrder": "Confirmer la commande",
+    "orderSummary": "Résumé de la commande"
+  },
+  "orders": {
+    "myOrders": "Mes commandes",
+    "orderNumber": "N° de commande",
+    "status": "Statut",
+    "date": "Date",
+    "total": "Total"
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Veuillez réessayer.",
+    "notFound": "Page introuvable",
+    "unauthorized": "Veuillez vous connecter pour continuer"
+  }
+}

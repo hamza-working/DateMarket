@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "cart": "Cart",
+    "account": "My Account",
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "admin": "Dashboard"
+  },
+  "home": {
+    "hero": {
+      "title": "Discover the authentic taste of Moroccan dates",
+      "subtitle": "Carefully selected Moroccan dates, delivered to your door.",
+      "shopNow": "Shop now",
+      "discoverProducts": "Discover our products"
+    },
+    "featured": { "title": "Featured products" },
+    "categories": { "title": "Date categories" },
+    "whyUs": {
+      "title": "Why choose us",
+      "quality": "Selected quality",
+      "moroccan": "Moroccan products",
+      "packaging": "Careful packaging",
+      "delivery": "Reliable delivery"
+    },
+    "testimonials": { "title": "Customer reviews" },
+    "newsletter": {
+      "title": "Subscribe to our newsletter",
+      "subtitle": "Be the first to know about offers and new products",
+      "placeholder": "Your email",
+      "submit": "Subscribe"
+    }
+  },
+  "products": {
+    "addToCart": "Add to cart",
+    "outOfStock": "Out of stock",
+    "inStock": "In stock",
+    "quantity": "Quantity",
+    "weight": "Weight",
+    "relatedProducts": "Related products",
+    "description": "Description",
+    "reviews": "Reviews"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "delivery": "Delivery fee",
+    "total": "Total",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "clear": "Clear cart"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "customerInfo": "Customer information",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "city": "City",
+    "postalCode": "Postal code",
+    "country": "Country",
+    "paymentMethod": "Payment method",
+    "cashOnDelivery": "Cash on delivery",
+    "placeOrder": "Place order",
+    "orderSummary": "Order summary"
+  },
+  "orders": {
+    "myOrders": "My orders",
+    "orderNumber": "Order #",
+    "status": "Status",
+    "date": "Date",
+    "total": "Total"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "Page not found",
+    "unauthorized": "Please log in to continue"
+  }
+}
