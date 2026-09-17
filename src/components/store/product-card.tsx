@@ -10,11 +10,11 @@ export type ProductCardData = {
   name: string;
   slug: string;
   description: string;
-  price: number | string;
+  price: number | string | { toString(): string };
   weight: string;
   stock: number;
   image: string;
-  rating?: number | string | null;
+  rating?: number | string | { toString(): string } | null;
 };
 
 export function ProductCard({ product }: { product: ProductCardData }) {
