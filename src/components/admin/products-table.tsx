@@ -13,7 +13,7 @@ export type AdminProductRow = {
   id: string;
   name: string;
   image: string;
-  price: string | number;
+  price: string | number | { toString(): string };
   stock: number;
   active: boolean;
   featured: boolean;
