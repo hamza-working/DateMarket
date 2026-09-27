@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
+import { getStore } from "@netlify/blobs";
 import { requireAdmin, ForbiddenError, UnauthorizedError } from "@/lib/auth/guards";
 
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB
@@ -41,12 +40,10 @@ export async function POST(request: NextRequest) {
   }
 
   const bytes = await file.arrayBuffer();
-  const buffer = Buffer.from(bytes);
-  const filename = `${randomUUID()}.${ext}`;
+  const key = `${randomUUID()}.${ext}`;
 
-  const uploadDir = path.join(process.cwd(), "public", "uploads", "products");
-  await mkdir(uploadDir, { recursive: true });
-  await writeFile(path.join(uploadDir, filename), buffer);
+  const store = getStore({ name: "product-images", consistency: "strong" });
+  await store.set(key, bytes, { metadata: { contentType: file.type } });
 
-  return NextResponse.json({ url: `/uploads/products/${filename}` });
+  return NextResponse.json({ url: `/api/images/${key}` });
 }
