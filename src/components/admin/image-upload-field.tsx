@@ -16,27 +16,41 @@ export function ImageUploadField({
   const [isUploading, setIsUploading] = React.useState(false);
   const { toast } = useToast();
 
-  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
+ async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+  const file = e.target.files?.[0];
+  if (!file) return;
 
-    setIsUploading(true);
-    const formData = new FormData();
-    formData.append("file", file);
-
-    try {
-      const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "فشل رفع الصورة");
-      setImageUrl(data.url);
-      toast("تم رفع الصورة بنجاح");
-    } catch (err) {
-      toast(err instanceof Error ? err.message : "فشل رفع الصورة", "error");
-    } finally {
-      setIsUploading(false);
-      e.target.value = "";
-    }
+  const MAX_CLIENT_SIZE = 4 * 1024 * 1024; // 4MB
+  if (file.size > MAX_CLIENT_SIZE) {
+    toast(`حجم الصورة كبير جدًا (${(file.size / 1024 / 1024).toFixed(1)}MB). الحد الأقصى 4MB.`, "error");
+    e.target.value = "";
+    return;
   }
+
+  setIsUploading(true);
+  const formData = new FormData();
+  formData.append("file", file);
+
+  try {
+    const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
+
+    let data: { url?: string; error?: string };
+    try {
+      data = await res.json();
+    } catch {
+      throw new Error("فشل الاتصال بالخادم أثناء الرفع. تأكد أن حجم الصورة صغير (أقل من 4MB) وحاول مجددًا.");
+    }
+
+    if (!res.ok) throw new Error(data.error || "فشل رفع الصورة");
+    setImageUrl(data.url!);
+    toast("تم رفع الصورة بنجاح");
+  } catch (err) {
+    toast(err instanceof Error ? err.message : "فشل رفع الصورة", "error");
+  } finally {
+    setIsUploading(false);
+    e.target.value = "";
+  }
+}
 
   return (
     <div>
@@ -68,7 +82,7 @@ export function ImageUploadField({
           />
         </label>
       </div>
-      <p className="mt-1 text-xs text-stone-400">JPG, PNG أو WEBP — الحد الأقصى 5MB</p>
+      <p className="mt-1 text-xs text-stone-400">JPG, PNG أو WEBP — الحد الأقصى 4MB</p>
     </div>
   );
 }

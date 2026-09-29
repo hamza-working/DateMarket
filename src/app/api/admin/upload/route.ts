@@ -3,7 +3,8 @@ import { randomUUID } from "crypto";
 import { getStore } from "@netlify/blobs";
 import { requireAdmin, ForbiddenError, UnauthorizedError } from "@/lib/auth/guards";
 
-const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+const MAX_SIZE = 4 * 1024 * 1024; // 4MB — أقل من حد Netlify Functions الفعلي (6MB بعد ترميز base64)
+
 const ALLOWED_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
@@ -36,7 +37,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (file.size > MAX_SIZE) {
-    return NextResponse.json({ error: "حجم الملف كبير جدًا (الحد الأقصى 5MB)" }, { status: 400 });
+    return NextResponse.json({ error: "حجم الملف كبير جدًا (الحد الأقصى 4MB)" }, { status: 400 });
   }
 
   const bytes = await file.arrayBuffer();
