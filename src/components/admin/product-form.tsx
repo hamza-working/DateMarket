@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { createProductAction, updateProductAction } from "@/lib/actions/admin-product-actions";
 import { useToast } from "@/components/ui/toast";
 import { ImageUploadField } from "./image-upload-field";
+import { GalleryUploadField } from "./gallery-upload-field";
 
 type Category = { id: string; name: string };
 
@@ -22,6 +23,7 @@ export type ProductFormValues = {
   categoryId: string;
   featured: boolean;
   active: boolean;
+  images?: string[];
 };
 
 export function ProductForm({
@@ -51,7 +53,7 @@ export function ProductForm({
       stock: formData.get("stock"),
       weight: formData.get("weight"),
       image: formData.get("image"),
-      images: [],
+      images: JSON.parse((formData.get("images") as string) || "[]"),
       categoryId: formData.get("categoryId"),
       featured: formData.get("featured") === "on",
       active: formData.get("active") === "on",
@@ -76,9 +78,10 @@ export function ProductForm({
 
   return (
     <form onSubmit={handleSubmit} className="grid max-w-2xl gap-4">
+    <GalleryUploadField name="images" defaultValue={initialValues?.images} />
       <Field label="اسم المنتج" name="name" defaultValue={initialValues?.name} errors={errors.name} />
       <Field label="الرابط (slug)" name="slug" defaultValue={initialValues?.slug} errors={errors.slug} placeholder="medjool-premium" />
-
+<GalleryUploadField name="images" defaultValue={initialValues?.images} />
       <div>
         <label htmlFor="description" className="mb-1.5 block text-sm font-medium text-stone-700">الوصف</label>
         <textarea
