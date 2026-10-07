@@ -81,7 +81,7 @@ export function ProductForm({
     <GalleryUploadField name="images" defaultValue={initialValues?.images} />
       <Field label="اسم المنتج" name="name" defaultValue={initialValues?.name} errors={errors.name} />
       <Field label="الرابط (slug)" name="slug" defaultValue={initialValues?.slug} errors={errors.slug} placeholder="medjool-premium" />
-<GalleryUploadField name="images" defaultValue={initialValues?.images} />
+
       <div>
         <label htmlFor="description" className="mb-1.5 block text-sm font-medium text-stone-700">الوصف</label>
         <textarea
