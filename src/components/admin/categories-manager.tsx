@@ -84,6 +84,35 @@ export function CategoriesManager({ categories }: { categories: Category[] }) {
           <label htmlFor="description" className="mb-1.5 block text-sm font-medium text-stone-700">الوصف (اختياري)</label>
           <Input id="description" name="description" />
         </div>
+                <div className="mb-4">
+          <label htmlFor="originGroup" className="mb-1.5 block text-sm font-medium text-stone-700">المجموعة</label>
+          <select id="originGroup" name="originGroup" className="h-11 w-full rounded-lg border border-stone-300 px-3 text-sm">
+            <option value="MOROCCAN">تمور مغربية</option>
+            <option value="INTERNATIONAL">تمور دولية</option>
+          </select>
+        </div>
+        <div className="mb-4">
+          <label htmlFor="originRegion" className="mb-1.5 block text-sm font-medium text-stone-700">منطقة المنشأ (اختياري)</label>
+          <Input id="originRegion" name="originRegion" />
+        </div>
+        <div className="mb-4">
+          <label htmlFor="texture" className="mb-1.5 block text-sm font-medium text-stone-700">القوام</label>
+          <select id="texture" name="texture" className="h-11 w-full rounded-lg border border-stone-300 px-3 text-sm">
+            <option value="">غير محدد</option>
+            <option value="SOFT">طرية</option>
+            <option value="SEMI_DRY">شبه جافة</option>
+            <option value="DRY">جافة</option>
+          </select>
+        </div>
+        <div className="mb-4">
+          <label htmlFor="sweetness" className="mb-1.5 block text-sm font-medium text-stone-700">درجة الحلاوة</label>
+          <select id="sweetness" name="sweetness" className="h-11 w-full rounded-lg border border-stone-300 px-3 text-sm">
+            <option value="">غير محدد</option>
+            <option value="LOW">خفيفة</option>
+            <option value="MEDIUM">متوسطة</option>
+            <option value="HIGH">عالية</option>
+          </select>
+        </div>
         <Button type="submit" disabled={isSubmitting}>{isSubmitting ? "جارٍ الإنشاء..." : "إنشاء"}</Button>
       </form>
     </div>

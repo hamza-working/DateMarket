@@ -24,6 +24,8 @@ export type ProductFormValues = {
   featured: boolean;
   active: boolean;
   images?: string[];
+  sizeGrams?: number | null;
+  packaging?: string;
 };
 
 export function ProductForm({
@@ -57,6 +59,8 @@ export function ProductForm({
       categoryId: formData.get("categoryId"),
       featured: formData.get("featured") === "on",
       active: formData.get("active") === "on",
+      sizeGrams: formData.get("sizeGrams"),
+      packaging: formData.get("packaging"),
     };
 
     const result = isEdit
@@ -100,7 +104,18 @@ export function ProductForm({
         <Field label="المخزون" name="stock" type="number" defaultValue={initialValues?.stock} errors={errors.stock} />
         <Field label="الوزن" name="weight" defaultValue={initialValues?.weight} errors={errors.weight} placeholder="500g" />
       </div>
-
+      <div className="grid grid-cols-2 gap-4">
+        <Field label="الحجم بالغرام (للترتيب)" name="sizeGrams" type="number" defaultValue={initialValues?.sizeGrams ?? undefined} errors={errors.sizeGrams} placeholder="500" />
+        <div>
+          <label htmlFor="packaging" className="mb-1.5 block text-sm font-medium text-stone-700">التغليف</label>
+          <select id="packaging" name="packaging" defaultValue={initialValues?.packaging ?? "BOX"} className="h-11 w-full rounded-lg border border-stone-300 px-3 text-sm">
+            <option value="POUCH">كيس</option>
+            <option value="BOX">علبة</option>
+            <option value="GIFT_BOX">علبة هدايا</option>
+            <option value="BULK">بالجملة</option>
+          </select>
+        </div>
+      </div>
 <ImageUploadField name="image" defaultValue={initialValues?.image} />
 
       <div>

@@ -10,7 +10,7 @@ export function Footer() {
           <p className="text-sm leading-relaxed text-stone-600">
             متجر متخصص في بيع أجود أنواع التمور المغربية الأصيلة، بجودة عالية وتوصيل موثوق.
           </p>
-          <div className="mt-4 flex gap-3">
+          <div className="mt-4 flex g ap-3">
             <a href="#" aria-label="Facebook" className="text-stone-400 hover:text-amber-800">
               <Facebook className="h-5 w-5" />
             </a>
@@ -33,8 +33,8 @@ export function Footer() {
           <h4 className="mb-3 text-sm font-semibold text-stone-900">تواصل معنا</h4>
           <ul className="space-y-2 text-sm text-stone-600">
             <li className="flex items-center gap-2"><MapPin className="h-4 w-4" /> الدار البيضاء، المغرب</li>
-            <li className="flex items-center gap-2"><Phone className="h-4 w-4" /> +212 6XX XXX XXX</li>
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> contact@datemarket.ma</li>
+            <li className="flex items-center gap-2"><Phone className="h-4 w-4" /> 637564040 212+ </li>
+            <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> datemarket@support.ma</li>
           </ul>
         </div>
 

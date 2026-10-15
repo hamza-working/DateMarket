@@ -7,6 +7,8 @@ import { ProductCard } from "@/components/store/product-card";
 import { ProductQuantitySelector } from "@/components/store/product-quantity-selector";
 import { Badge } from "@/components/ui/badge";
 import { formatMoney, toNumber } from "@/lib/utils/money";
+import { getVariants } from "@/lib/services/product-service";
+import {ORIGIN_GROUP_LABELS, TEXTURE_LABELS, SWEETNESS_LABELS, PACKAGING_LABELS,} from "@/lib/constants";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,6 +35,7 @@ export default async function ProductPage({ params }: Props) {
   if (!product || !product.active) notFound();
 
   const related = await getRelatedProducts(product.categoryId, product.id);
+  const variants = await getVariants(product.categoryId);
   const gallery = [product.image, ...product.images].filter(Boolean);
   const inStock = product.stock > 0;
 
@@ -90,7 +93,36 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           <p className="text-3xl font-semibold text-amber-800">{formatMoney(product.price)}</p>
-
+          {variants.length > 1 && (
+            <div>
+              <p className="mb-2 text-sm font-medium text-stone-700">الأحجام المتاحة</p>
+              <div className="flex flex-wrap gap-2">
+                {variants.map((v) => (
+                  <Link
+                    key={v.id}
+                    href={`/products/${v.slug}`}
+                    aria-current={v.id === product.id ? "page" : undefined}
+                    className={
+                      v.id === product.id
+                        ? "rounded-full border-2 border-amber-700 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-800"
+                        : "rounded-full border border-stone-300 px-4 py-2 text-sm text-stone-700 hover:border-amber-600"
+                    }
+                  >
+                    {v.weight} · {formatMoney(v.price)}
+                    {v.stock === 0 ? " (غير متوفر)" : ""}
+                  </Link>
+                ))}
+              </div>
+          
+          <div className="flex flex-wrap gap-2">
+            <Badge variant="neutral">{ORIGIN_GROUP_LABELS[product.category.originGroup]}</Badge>
+            {product.category.originRegion && <Badge variant="neutral">{product.category.originRegion}</Badge>}
+            {product.category.texture && <Badge variant="neutral">{TEXTURE_LABELS[product.category.texture]}</Badge>}
+            {product.category.sweetness && <Badge variant="neutral">{SWEETNESS_LABELS[product.category.sweetness]}</Badge>}
+            <Badge variant="neutral">{PACKAGING_LABELS[product.packaging]}</Badge>
+          </div>
+            </div>
+          )}
           <div className="flex items-center gap-3 text-sm">
             <span className="text-stone-500">الوزن: {product.weight}</span>
             <span className="text-stone-300">|</span>

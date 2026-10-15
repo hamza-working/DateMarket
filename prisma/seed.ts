@@ -36,20 +36,23 @@ async function main() {
 
   // --- تصنيفات ---
   const categoriesData = [
-    { name: "مجدول", slug: "medjool", description: "تمور مجدول فاخرة كبيرة الحجم" },
-    { name: "المجهول", slug: "majhoul", description: "تمور المجهول الطرية الغنية" },
-    { name: "بوفقوس", slug: "boufeggous", description: "تمور بوفقوس المغربية التقليدية" },
-    { name: "الخلاص", slug: "khalas", description: "تمور الخلاص المتوسطة الحلاوة" },
-    { name: "تمر العجوة", slug: "ajwa", description: "تمر العجوة المعروف بجودته" },
-    { name: "أنواع أخرى", slug: "other-varieties", description: "أصناف مغربية متنوعة" },
+    { name: "المجهول (Medjool)", slug: "majhoul", description: "تمور المجهول", originGroup: "MOROCCAN" as const },
+    { name: "بوفقوس", slug: "boufeggous", description: "تمور بوفقوس المغربية", originGroup: "MOROCCAN" as const },
+    { name: "بوسكري", slug: "bouskri", description: "تمور بوسكري المغربية", originGroup: "MOROCCAN" as const },
+    { name: "الخلاص", slug: "khalas", description: "تمور الخلاص", originGroup: "INTERNATIONAL" as const },
+    { name: "تمر العجوة", slug: "ajwa", description: "تمر العجوة", originGroup: "INTERNATIONAL" as const },
+    { name: "السكري", slug: "sukkari", description: "تمور السكري", originGroup: "INTERNATIONAL" as const },
   ];
 
   const categories = await Promise.all(
     categoriesData.map((c) =>
-      db.category.upsert({ where: { slug: c.slug }, update: {}, create: c })
+      db.category.upsert({
+        where: { slug: c.slug },
+        update: { originGroup: c.originGroup },
+        create: c,
+      })
     )
   );
-
   const catByslug = Object.fromEntries(categories.map((c) => [c.slug, c]));
 
   // --- منتجات تجريبية ---
@@ -62,7 +65,7 @@ async function main() {
       stock: 45,
       weight: "500g",
       image: "https://images.unsplash.com/photo-1609501676725-7186f017a4b7?q=80&w=800&auto=format&fit=crop",
-      categoryId: catByslug["medjool"].id,
+      categoryId: catByslug["majhoul"].id,
       featured: true,
     },
     {
@@ -73,7 +76,7 @@ async function main() {
       stock: 20,
       weight: "1kg",
       image: "https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?q=80&w=800&auto=format&fit=crop",
-      categoryId: catByslug["medjool"].id,
+      categoryId: catByslug["majhoul"].id,
       featured: false,
     },
     {

@@ -11,15 +11,22 @@ export async function getProducts(filters: Partial<ProductFilters>) {
     minPrice,
     maxPrice,
     inStockOnly,
+    origin, texture,
     sort = "featured",
     page = 1,
     pageSize = DEFAULT_PAGE_SIZE,
   } = filters;
 
+  const categoryWhere: Prisma.CategoryWhereInput = {
+    ...(category ? { slug: category } : {}),
+    ...(origin ? { originGroup: origin } : {}),
+    ...(texture ? { texture } : {}),
+  };
+
   const where: Prisma.ProductWhereInput = {
     active: true,
     ...(q ? { name: { contains: q, mode: "insensitive" } } : {}),
-    ...(category ? { category: { slug: category } } : {}),
+    ...(Object.keys(categoryWhere).length ? { category: categoryWhere } : {}),
     ...(inStockOnly ? { stock: { gt: 0 } } : {}),
     ...(minPrice !== undefined || maxPrice !== undefined
       ? {
@@ -69,6 +76,14 @@ export async function getProductBySlug(slug: string) {
   });
 }
 
+  export async function getVariants(categoryId: string) {
+    return db.product.findMany({
+      where: { active: true, categoryId },
+      orderBy: [{ sizeGrams: "asc" }, { price: "asc" }],
+      select: { id: true, slug: true, weight: true, price: true, stock: true },
+    });
+  }
+
 export async function getFeaturedProducts(limit = 8) {
   return db.product.findMany({
     where: { active: true, featured: true },
@@ -87,5 +102,8 @@ export async function getRelatedProducts(categoryId: string, excludeId: string, 
 }
 
 export async function getCategories() {
-  return db.category.findMany({ orderBy: { name: "asc" } });
+  return db.category.findMany({
+    where: { products: { some: { active: true } } },
+    orderBy: { name: "asc" },
+  });
 }

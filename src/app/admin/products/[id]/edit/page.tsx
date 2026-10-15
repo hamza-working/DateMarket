@@ -29,10 +29,12 @@ export default async function EditProductPage({
           stock: product.stock,
           weight: product.weight,
           image: product.image,
-           images: product.images,
+          images: product.images,
           categoryId: product.categoryId,
           featured: product.featured,
           active: product.active,
+          sizeGrams: product.sizeGrams,
+          packaging: product.packaging,
         }}
       />
     </div>

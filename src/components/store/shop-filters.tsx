@@ -77,7 +77,32 @@ export function ShopFilters({ categories }: { categories: Category[] }) {
         />
         المتوفر فقط
       </label>
+      <div>
+        <label className="mb-2 block text-sm font-medium text-stone-700">المجموعة</label>
+        <select
+          className="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm"
+          defaultValue={searchParams.get("origin") ?? ""}
+          onChange={(e) => updateParam("origin", e.target.value)}
+        >
+          <option value="">الكل</option>
+          <option value="MOROCCAN">تمور مغربية</option>
+          <option value="INTERNATIONAL">تمور دولية</option>
+        </select>
+      </div>
 
+      <div>
+        <label className="mb-2 block text-sm font-medium text-stone-700">القوام</label>
+        <select
+          className="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm"
+          defaultValue={searchParams.get("texture") ?? ""}
+          onChange={(e) => updateParam("texture", e.target.value)}
+        >
+          <option value="">الكل</option>
+          <option value="SOFT">طرية</option>
+          <option value="SEMI_DRY">شبه جافة</option>
+          <option value="DRY">جافة</option>
+        </select>
+      </div>
       <div>
         <label className="mb-2 block text-sm font-medium text-stone-700">الترتيب</label>
         <select

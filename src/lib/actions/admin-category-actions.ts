@@ -14,6 +14,10 @@ export async function createCategoryAction(formData: FormData): Promise<ActionRe
     slug: formData.get("slug"),
     description: formData.get("description") || undefined,
     image: formData.get("image") || undefined,
+    originGroup: formData.get("originGroup") || undefined,
+    originRegion: formData.get("originRegion") || undefined,
+    texture: formData.get("texture") || undefined,
+    sweetness: formData.get("sweetness") || undefined,
   });
 
   if (!parsed.success) {
@@ -33,6 +37,10 @@ export async function createCategoryAction(formData: FormData): Promise<ActionRe
       slug: parsed.data.slug,
       description: parsed.data.description || null,
       image: parsed.data.image || null,
+      originGroup: parsed.data.originGroup,
+      originRegion: parsed.data.originRegion || null,
+      texture: parsed.data.texture || null,
+      sweetness: parsed.data.sweetness || null,
     },
   });
 

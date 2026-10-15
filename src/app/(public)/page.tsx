@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ShieldCheck, Package, Truck, Sparkles } from "lucide-react";
 import { getFeaturedProducts, getCategories } from "@/lib/services/product-service";
 import { ProductCard } from "@/components/store/product-card";
+import { ORIGIN_GROUP_LABELS } from "@/lib/constants";
 
 export default async function HomePage() {
   const [featured, categories] = await Promise.all([
@@ -75,22 +76,33 @@ export default async function HomePage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="mb-8 text-2xl font-bold text-stone-900">تصنيفات التمور</h2>
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
-              {categories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/categories/${cat.slug}`}
-                  className="group flex flex-col items-center gap-3 rounded-2xl border border-stone-200 bg-white p-5 text-center transition-shadow hover:shadow-md"
-                >
-                  <div className="relative h-16 w-16 overflow-hidden rounded-full bg-amber-100">
-                    {cat.image && (
-                      <Image src={cat.image} alt={cat.name} fill className="object-cover" />
-                    )}
+                          {(["MOROCCAN", "INTERNATIONAL"] as const).map((group) => {
+              const list = categories.filter((c) => c.originGroup === group);
+              if (list.length === 0) return null;
+              return (
+                <div key={group} className="mb-10 last:mb-0">
+                  <h3 className="mb-4 text-lg font-semibold text-stone-800">
+                    {ORIGIN_GROUP_LABELS[group]}
+                  </h3>
+                  <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
+                    {list.map((cat) => (
+                      <Link
+                        key={cat.id}
+                        href={`/categories/${cat.slug}`}
+                        className="group flex flex-col items-center gap-3 rounded-2xl border border-stone-200 bg-white p-5 text-center transition-shadow hover:shadow-md"
+                      >
+                        <div className="relative h-16 w-16 overflow-hidden rounded-full bg-amber-100">
+                          {cat.image && <Image src={cat.image} alt={cat.name} fill className="object-cover" />}
+                        </div>
+                        <span className="text-sm font-medium text-stone-800 group-hover:text-amber-800">
+                          {cat.name}
+                        </span>
+                      </Link>
+                    ))}
                   </div>
-                  <span className="text-sm font-medium text-stone-800 group-hover:text-amber-800">
-                    {cat.name}
-                  </span>
-                </Link>
-              ))}
+                </div>
+              );
+            })}
             </div>
           </div>
         </section>
