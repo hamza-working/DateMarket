@@ -66,7 +66,7 @@ export function ProductsTable({ products }: { products: AdminProductRow[] }) {
               </td>
               <td className="p-4">
                 <div className="flex items-center gap-3">
-                  <Link href={`/admin/products/${p.id}/edit`} aria-label="تعديل" className="text-stone-500 hover:text-amber-800">
+                  <Link href={`/admin/products/${p.id}/edit`} aria-label="تعديل" className="text-stone-500 hover:text-brand-800">
                     <Pencil className="h-4 w-4" />
                   </Link>
                   {p.active && (

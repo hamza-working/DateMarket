@@ -181,3 +181,35 @@ npm test
 ## 14. الترخيص
 
 مشروع خاص — DateMarket.
+
+
+---
+
+## 🎨 إعادة التصميم (Premium redesign)
+
+### نظام التصميم
+- الألوان معرّفة كـ tokens في `src/app/globals.css` (`@theme`): `brand-*` (بني التمر)، `gold-*` (لمسات ذهبية)، `palm-*` (أخضر داكن)، `cream` و`ivory`. كل المتجر ولوحة الإدارة تستعمل `brand-*` بدل ألوان Tailwind الافتراضية، فتغيير الهوية يتم من ملف واحد.
+- الخطوط مستضافة ذاتيًا عبر `@fontsource-variable/cairo` (عربي + لاتيني) و`@fontsource-variable/fraunces` (عناوين لاتينية). لا طلبات إلى Google Fonts أثناء التشغيل.
+- الشعار والأيقونة: `src/components/brand/logo.tsx` و`src/app/icon.svg`. صورة المشاركة الاجتماعية: `src/app/opengraph-image.tsx`.
+
+### معلومات النشاط (`src/lib/site-config.ts`)
+- بيانات الاتصال (الهاتف، البريد، المدينة) تُعدَّل من هذا الملف.
+- أيقونات Instagram/Facebook في الـ footer **لا تظهر إلا** عند ضبط `NEXT_PUBLIC_INSTAGRAM_URL` / `NEXT_PUBLIC_FACEBOOK_URL`.
+- قسم آراء العملاء **لا يظهر** حتى تضيف آراء حقيقية إلى المصفوفة `testimonials`.
+- مبلغ التوصيل المجاني ورسومه يُقرآن من `src/lib/constants.ts` وهما المصدر الوحيد للأرقام المعروضة في الشريط العلوي والصفحة الرئيسية وصفحة التوصيل.
+
+### النشرة البريدية
+جدول جديد `NewsletterSubscriber` (migration: `20261214210000_add_newsletter_subscriber`). بعد نشر الكود نفّذ على قاعدة Neon:
+
+```bash
+npx prisma migrate deploy
+```
+
+المشتركون يظهرون في `npx prisma studio`. لا يوجد إرسال بريد بعد (يتطلب مزود بريد خارجي).
+
+### صفحات جديدة
+`/about` و`/contact` و`/shipping` و`/returns` و`/privacy` و`/terms`، مترجمة إلى AR/FR/EN من `src/i18n/dictionaries/*.json` (القسم `pages`). **راجع نصوص الإرجاع والخصوصية والشروط قبل الاعتماد عليها قانونيًا.**
+
+### النشر على Netlify
+اضبط في Netlify → Site configuration → Environment variables:
+`DATABASE_URL` و`AUTH_SECRET` و`NEXT_PUBLIC_APP_URL` (الرابط العام الحقيقي، لأنه يُدمج وقت البناء ويُستعمل في canonical وsitemap وOpen Graph).

@@ -11,12 +11,20 @@ export function AddToCartButton({
   quantity = 1,
   disabled,
   size = "default",
+  labels,
 }: {
   product: Omit<CartItem, "quantity">;
   quantity?: number;
   disabled?: boolean;
   size?: ButtonProps["size"];
+  /** Localised strings. `added` may contain a {name} placeholder. */
+  labels?: { add: string; outOfStock: string; added: string };
 }) {
+  const text = labels ?? {
+    add: "أضف إلى السلة",
+    outOfStock: "غير متوفر",
+    added: "تمت إضافة «{name}» إلى السلة",
+  };
   const { addItem } = useCart();
   const { toast } = useToast();
 
@@ -27,12 +35,12 @@ export function AddToCartButton({
       disabled={disabled}
       onClick={() => {
         addItem(product, quantity);
-        toast(`تمت إضافة "${product.name}" إلى السلة`);
+        toast(text.added.replace("{name}", product.name));
       }}
       className="w-full"
     >
-      <ShoppingCart className="h-4 w-4" />
-      {disabled ? "غير متوفر" : "أضف إلى السلة"}
+      <ShoppingCart className="h-4 w-4 shrink-0" aria-hidden="true" />
+      {disabled ? text.outOfStock : text.add}
     </Button>
   );
 }

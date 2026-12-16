@@ -28,7 +28,7 @@ export function Pagination({
           aria-current={p === page ? "page" : undefined}
           className={
             p === page
-              ? "flex h-10 w-10 items-center justify-center rounded-full bg-amber-700 text-sm font-medium text-white"
+              ? "flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-sm font-medium text-white"
               : "flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium text-stone-700 hover:bg-stone-100"
           }
         >

@@ -43,7 +43,7 @@ export function LoginForm() {
         <Input id="password" name="password" type="password" required autoComplete="current-password" />
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
-      <Link href="/forgot-password" className="text-sm text-amber-800 hover:underline">
+      <Link href="/forgot-password" className="text-sm text-brand-800 hover:underline">
         نسيت كلمة المرور؟
       </Link>
       <Button type="submit" disabled={isSubmitting} className="mt-2">

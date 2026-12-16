@@ -18,14 +18,16 @@
     "seed": "tsx prisma/seed.ts"
   },
   "allowScripts": {
-  "prisma": true,
-  "@prisma/client": true,
-  "@prisma/engines": true,
-  "esbuild": true,
-  "sharp": true,
-  "unrs-resolver": true
-},
+    "prisma": true,
+    "@prisma/client": true,
+    "@prisma/engines": true,
+    "esbuild": true,
+    "sharp": true,
+    "unrs-resolver": true
+  },
   "dependencies": {
+    "@fontsource-variable/cairo": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
     "@netlify/blobs": "^11.1.1",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",

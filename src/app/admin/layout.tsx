@@ -29,7 +29,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="flex min-h-screen bg-stone-50">
       <aside className="hidden w-64 shrink-0 flex-col border-e border-stone-200 bg-white p-5 md:flex">
-        <Link href="/" className="mb-8 flex items-center gap-2 text-lg font-semibold text-amber-800">
+        <Link href="/" className="mb-8 flex items-center gap-2 text-lg font-semibold text-brand-800">
           🌴 DateMarket
         </Link>
         <nav className="flex flex-col gap-1" aria-label="قائمة الإدارة">
@@ -37,7 +37,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link
               key={href}
               href={href}
-              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-amber-50 hover:text-amber-800"
+              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-brand-50 hover:text-brand-800"
             >
               <Icon className="h-4 w-4" />
               {label}

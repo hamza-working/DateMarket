@@ -73,7 +73,7 @@ export function ShopFilters({ categories }: { categories: Category[] }) {
           type="checkbox"
           defaultChecked={searchParams.get("inStockOnly") === "true"}
           onChange={(e) => updateParam("inStockOnly", e.target.checked ? "true" : "")}
-          className="h-4 w-4 rounded border-stone-300 text-amber-700 focus:ring-amber-600"
+          className="h-4 w-4 rounded border-stone-300 text-brand-700 focus:ring-brand-600"
         />
         المتوفر فقط
       </label>

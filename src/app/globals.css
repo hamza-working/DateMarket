@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * DateMarket design tokens
+ * brand  = deep date brown (primary actions, prices, links)
+ * gold   = subtle accent (details, highlights)
+ * palm   = dark green accent (used sparingly)
+ * cream/ivory = page surfaces
+ */
+@theme {
+  --color-brand-50: #faf5f0;
+  --color-brand-100: #f1e6d9;
+  --color-brand-200: #e2cbb0;
+  --color-brand-300: #cfa97e;
+  --color-brand-400: #b98652;
+  --color-brand-500: #a06a37;
+  --color-brand-600: #86542b;
+  --color-brand-700: #6b4226;
+  --color-brand-800: #4f2f1b;
+  --color-brand-900: #35200f;
+  --color-brand-950: #1f1209;
+
+  --color-gold-300: #e3c887;
+  --color-gold-400: #d4b068;
+  --color-gold-500: #b58a32;
+  --color-gold-600: #876618;
+
+  --color-palm-700: #2f4a37;
+  --color-palm-800: #243a2b;
+  --color-palm-900: #1b2c21;
+
+  --color-cream: #f7f0e4;
+  --color-ivory: #fffdf8;
+
+  --font-sans: "Cairo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces Variable", "Cairo Variable", Georgia, serif;
+
+  --shadow-soft: 0 1px 2px rgb(53 32 15 / 0.05), 0 8px 24px -8px rgb(53 32 15 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(53 32 15 / 0.06), 0 18px 40px -12px rgb(53 32 15 / 0.22);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Arabic pages: keep headings (and any digits in them) in one family, except the brand wordmark */
+:lang(ar) .font-display:not([data-brand]) {
+  font-family: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  background: var(--color-ivory);
+  color: var(--color-stone-900);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-brand-950);
+}
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand-700);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Subtle entrance animation used by the homepage sections */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Lock page scroll while the mobile menu dialog is open */
+body:has(dialog[open]) {
+  overflow: hidden;
 }

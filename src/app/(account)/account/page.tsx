@@ -29,7 +29,7 @@ export default async function AccountPage() {
             href={href}
             className="flex flex-col items-center gap-3 rounded-2xl border border-stone-200 bg-white p-6 text-center hover:shadow-md"
           >
-            <Icon className="h-6 w-6 text-amber-800" />
+            <Icon className="h-6 w-6 text-brand-800" />
             <span className="font-medium text-stone-900">{label}</span>
             {count !== undefined && <span className="text-sm text-stone-500">{count} طلب</span>}
           </Link>

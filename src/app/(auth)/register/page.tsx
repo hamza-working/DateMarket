@@ -12,7 +12,7 @@ export default function RegisterPage() {
       <RegisterForm />
       <p className="mt-6 text-center text-sm text-stone-500">
         لديك حساب بالفعل؟{" "}
-        <Link href="/login" className="font-medium text-amber-800 hover:underline">
+        <Link href="/login" className="font-medium text-brand-800 hover:underline">
           تسجيل الدخول
         </Link>
       </p>

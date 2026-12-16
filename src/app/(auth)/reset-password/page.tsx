@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ResetPasswordForm } from "@/components/auth/reset-password-form";
 
@@ -14,7 +15,7 @@ export default async function ResetPasswordPage({
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center text-stone-600">
         رابط إعادة التعيين غير صالح. الرجاء طلب رابط جديد من صفحة{" "}
-        <a href="/forgot-password" className="text-amber-800 hover:underline">استعادة كلمة المرور</a>.
+        <Link href="/forgot-password" className="text-brand-800 hover:underline">استعادة كلمة المرور</Link>.
       </div>
     );
   }

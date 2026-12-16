@@ -1,20 +1,27 @@
-import { cookies } from "next/headers";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { getLocale } from "@/i18n/get-locale";
+import { AnnouncementBar } from "./announcement-bar";
 import { Header } from "./header";
 import { Footer } from "./footer";
-import { defaultLocale, locales, type Locale, LOCALE_COOKIE } from "@/i18n/config";
 
 export async function SiteChrome({ children }: { children: React.ReactNode }) {
-  const cookieStore = await cookies();
-  const cookieLocale = cookieStore.get(LOCALE_COOKIE)?.value;
-  const locale: Locale = locales.includes(cookieLocale as Locale)
-    ? (cookieLocale as Locale)
-    : defaultLocale;
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
 
   return (
     <>
-      <Header locale={locale} />
-      <main className="flex-1">{children}</main>
-      <Footer />
+      <a
+        href="#main-content"
+        className="sr-only z-[60] rounded-full bg-brand-900 px-5 py-3 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+      >
+        {dict.nav.skipToContent}
+      </a>
+      <AnnouncementBar dict={dict} locale={locale} />
+      <Header locale={locale} dict={dict} />
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
+      <Footer dict={dict} locale={locale} />
     </>
   );
 }

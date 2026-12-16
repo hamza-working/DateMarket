@@ -7,30 +7,104 @@
     "login": "Connexion",
     "register": "Créer un compte",
     "logout": "Déconnexion",
-    "admin": "Tableau de bord"
+    "admin": "Tableau de bord",
+    "categories": "Catégories",
+    "about": "À propos",
+    "contact": "Contact",
+    "search": "Rechercher",
+    "searchPlaceholder": "Rechercher des dattes…",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "mainNavigation": "Navigation principale",
+    "skipToContent": "Aller au contenu principal",
+    "language": "Langue",
+    "brandAlt": "DateMarket — Accueil"
   },
   "home": {
     "hero": {
-      "title": "Découvrez le goût authentique des dattes marocaines",
-      "subtitle": "Des dattes marocaines sélectionnées avec soin, livrées à votre porte.",
-      "shopNow": "Acheter maintenant",
-      "discoverProducts": "Découvrir nos produits"
+      "eyebrow": "Dattes marocaines sélectionnées",
+      "title": "Découvrez la saveur authentique des dattes marocaines",
+      "description": "Des dattes marocaines choisies avec soin, d’une grande qualité, livrées à votre porte.",
+      "ctaPrimary": "Explorer la collection",
+      "ctaSecondary": "Découvrir notre histoire",
+      "imageAlt": "Une datte Medjool brillante sur une cuillère en bois"
     },
-    "featured": { "title": "Produits en vedette" },
-    "categories": { "title": "Catégories de dattes" },
-    "whyUs": {
-      "title": "Pourquoi nous choisir",
-      "quality": "Qualité sélectionnée",
-      "moroccan": "Produits marocains",
-      "packaging": "Emballage soigné",
-      "delivery": "Livraison fiable"
+    "trust": [
+      {
+        "title": "Paiement à la livraison",
+        "text": "Vous ne payez qu’à la réception de votre commande."
+      },
+      {
+        "title": "Livraison offerte",
+        "text": "Dès {amount} ; les frais sont clairs avant la validation."
+      },
+      {
+        "title": "Suivi des commandes",
+        "text": "Suivez l’état de chaque commande depuis votre compte."
+      },
+      {
+        "title": "Contact direct",
+        "text": "Notre équipe est joignable par téléphone et par e-mail."
+      }
+    ],
+    "featured": {
+      "title": "Produits à la une",
+      "subtitle": "Une sélection de notre collection.",
+      "viewAll": "Voir tous les produits"
     },
-    "testimonials": { "title": "Avis clients" },
+    "categories": {
+      "title": "Acheter par catégorie",
+      "subtitle": "Des dattes marocaines aux variétés internationales réputées."
+    },
+    "story": {
+      "eyebrow": "Notre histoire",
+      "title": "La datte : simplicité du goût, profondeur de la tradition",
+      "text1": "DateMarket est une boutique en ligne spécialisée dans les dattes. Elle propose des dattes marocaines et des variétés internationales sélectionnées, avec une description claire et des prix transparents.",
+      "text2": "Notre objectif : faire de l’achat de dattes une expérience simple et fiable — photos claires, informations précises sur le poids et l’emballage, et une commande facile livrée chez vous.",
+      "cta": "En savoir plus",
+      "imageAlt": "Palmeraie de dattiers"
+    },
+    "why": {
+      "title": "Pourquoi DateMarket",
+      "items": [
+        {
+          "title": "Qualité sélectionnée",
+          "text": "Nous choisissons nos variétés avec soin avant de les proposer."
+        },
+        {
+          "title": "Produits marocains",
+          "text": "Une gamme de dattes marocaines et de variétés internationales."
+        },
+        {
+          "title": "Emballage soigné",
+          "text": "Les commandes sont préparées avec soin avant l’envoi."
+        },
+        {
+          "title": "Livraison fiable",
+          "text": "Les frais de livraison sont indiqués avant la validation."
+        }
+      ]
+    },
+    "promo": {
+      "title": "Livraison offerte dès {amount}",
+      "text": "Ajoutez vos favoris au panier : la livraison gratuite s’applique automatiquement dès ce montant.",
+      "cta": "Commencer mes achats"
+    },
+    "testimonials": {
+      "title": "Avis de nos clients",
+      "subtitle": "Ce que disent nos clients de leur expérience."
+    },
     "newsletter": {
-      "title": "Abonnez-vous à notre newsletter",
-      "subtitle": "Soyez le premier informé des offres et nouveautés",
-      "placeholder": "Votre e-mail",
-      "submit": "S'abonner"
+      "title": "Inscrivez-vous à notre newsletter",
+      "text": "Soyez le premier informé des nouveautés et des offres.",
+      "label": "Adresse e-mail",
+      "placeholder": "Votre adresse e-mail",
+      "button": "S’inscrire",
+      "sending": "Inscription…",
+      "success": "Merci ! Votre inscription est enregistrée.",
+      "already": "Cette adresse est déjà inscrite. Merci !",
+      "invalid": "Veuillez saisir une adresse e-mail valide.",
+      "error": "Inscription impossible pour le moment. Réessayez plus tard."
     }
   },
   "products": {
@@ -41,7 +115,8 @@
     "weight": "Poids",
     "relatedProducts": "Produits similaires",
     "description": "Description",
-    "reviews": "Avis"
+    "reviews": "Avis",
+    "addedToCart": "« {name} » a été ajouté au panier"
   },
   "cart": {
     "title": "Panier",
@@ -79,5 +154,140 @@
     "generic": "Une erreur est survenue. Veuillez réessayer.",
     "notFound": "Page introuvable",
     "unauthorized": "Veuillez vous connecter pour continuer"
+  },
+  "announcement": {
+    "freeDelivery": "Livraison offerte dès {amount}",
+    "cod": "Paiement à la livraison"
+  },
+  "origin": {
+    "MOROCCAN": "Dattes marocaines",
+    "INTERNATIONAL": "Dattes internationales"
+  },
+  "footer": {
+    "tagline": "Boutique en ligne spécialisée dans les dattes marocaines et des variétés internationales sélectionnées, avec paiement à la livraison.",
+    "explore": "Explorer",
+    "help": "Aide",
+    "contact": "Nous contacter",
+    "payment": "Paiement à la livraison",
+    "followUs": "Suivez-nous",
+    "rights": "Tous droits réservés.",
+    "trackOrder": "Suivre ma commande"
+  },
+  "pages": {
+    "common": {
+      "home": "Accueil"
+    },
+    "about": {
+      "title": "À propos",
+      "description": "Découvrez DateMarket, la boutique en ligne spécialisée dans les dattes.",
+      "intro": "DateMarket est une boutique de dattes qui réunit des variétés marocaines et internationales sélectionnées.",
+      "sections": [
+        {
+          "h": "Ce que nous proposons",
+          "p": "Des dattes Majhoul, Bouslikhn, Boufeggous et d’autres variétés marocaines, ainsi que des variétés internationales comme Khalas et Ajwa. Chaque produit a une description claire, un poids et un prix affichés."
+        },
+        {
+          "h": "Notre approche",
+          "p": "Nous croyons à la transparence : prix en dirhams marocains, frais de livraison affichés avant la validation, paiement à la livraison."
+        },
+        {
+          "h": "Nous contacter",
+          "p": "Nous répondons volontiers à vos questions sur les produits et les commandes par téléphone ou par e-mail."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Comment joindre l’équipe DateMarket.",
+      "intro": "Pour toute question sur nos produits ou vos commandes, contactez-nous par l’un des moyens ci-dessous.",
+      "sections": [],
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "city": "Ville"
+    },
+    "shipping": {
+      "title": "Informations de livraison",
+      "description": "Frais de livraison et mode de paiement chez DateMarket.",
+      "intro": "Nous vous indiquons le coût de livraison avant la validation de la commande.",
+      "sections": [
+        {
+          "h": "Frais de livraison",
+          "p": "Les frais de livraison sont de {fee}. La livraison est gratuite lorsque le total des produits atteint {threshold} ou plus. Le montant final apparaît dans le panier et lors de la validation."
+        },
+        {
+          "h": "Paiement",
+          "p": "Paiement à la livraison : vous réglez la commande à sa réception."
+        },
+        {
+          "h": "Délais de livraison",
+          "p": "Pour connaître le délai vers votre ville, contactez-nous par téléphone ou par e-mail."
+        }
+      ]
+    },
+    "returns": {
+      "title": "Politique de retour",
+      "description": "Comment nous traitons les retours et les problèmes de commande.",
+      "intro": "Les dattes sont un produit alimentaire : nous étudions chaque situation au cas par cas.",
+      "sections": [
+        {
+          "h": "Produit endommagé ou différent",
+          "p": "Contactez-nous dès que possible avec le numéro de commande et une photo du produit ; nous examinerons la situation avec vous."
+        },
+        {
+          "h": "Annulation de commande",
+          "p": "Vous pouvez nous contacter pour annuler votre commande avant son expédition. L’état de la commande est visible dans votre compte."
+        },
+        {
+          "h": "Nous joindre",
+          "p": "Utilisez la page « Contact » pour nous joindre par téléphone ou par e-mail."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "description": "Comment DateMarket traite vos données personnelles.",
+      "intro": "Nous collectons le minimum de données nécessaires pour traiter vos commandes et gérer votre compte.",
+      "sections": [
+        {
+          "h": "Données collectées",
+          "p": "Nom, e-mail, téléphone, adresse de livraison et détails des commandes lors de la création d’un compte ou d’une commande, ainsi que votre e-mail si vous vous inscrivez à la newsletter."
+        },
+        {
+          "h": "Mots de passe et paiement",
+          "p": "Les mots de passe sont stockés sous forme chiffrée par un algorithme sécurisé, jamais en clair. Le paiement se fait à la livraison : nous ne collectons aucune donnée de carte bancaire."
+        },
+        {
+          "h": "Cookies et stockage",
+          "p": "Nous utilisons un cookie de session pour vous garder connecté, un cookie pour mémoriser votre langue et le stockage de votre navigateur pour conserver votre panier. Le site n’utilise actuellement aucun outil de suivi ni publicité tiers."
+        },
+        {
+          "h": "Vos droits",
+          "p": "Vous pouvez demander l’accès, la rectification ou la suppression de vos données en nous écrivant à l’adresse e-mail indiquée sur la page « Contact »."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Conditions générales",
+      "description": "Conditions d’utilisation de la boutique DateMarket et de commande.",
+      "intro": "En utilisant le site et en passant commande, vous acceptez les conditions suivantes.",
+      "sections": [
+        {
+          "h": "Prix et disponibilité",
+          "p": "Les prix sont en dirhams marocains. Prix et stocks sont vérifiés côté serveur lors de la création de la commande ; un produit peut ne pas être disponible dans la quantité demandée."
+        },
+        {
+          "h": "Commandes et paiement",
+          "p": "La commande est créée à la validation et le paiement s’effectue à la livraison. Son état évolue de « En attente » à « Livrée » et s’affiche dans votre compte."
+        },
+        {
+          "h": "Votre compte",
+          "p": "Vous êtes responsable de la confidentialité de vos identifiants. Nous pouvons suspendre les comptes utilisés de manière abusive."
+        },
+        {
+          "h": "Modifications",
+          "p": "Nous pouvons mettre à jour ces conditions ; la version publiée sur cette page s’applique."
+        }
+      ]
+    }
   }
 }

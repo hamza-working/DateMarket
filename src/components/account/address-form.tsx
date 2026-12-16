@@ -50,7 +50,7 @@ export function AddressForm() {
         <Input id="postalCode" name="postalCode" />
       </div>
       <label className="flex items-center gap-2 text-sm text-stone-700 sm:col-span-2">
-        <input type="checkbox" name="isDefault" className="h-4 w-4 rounded border-stone-300 text-amber-700" />
+        <input type="checkbox" name="isDefault" className="h-4 w-4 rounded border-stone-300 text-brand-700" />
         اجعله العنوان الافتراضي
       </label>
       <Button type="submit" disabled={isSubmitting} className="w-fit sm:col-span-2">

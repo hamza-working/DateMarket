@@ -35,7 +35,7 @@ export default async function AdminOrdersPage({
       <div className="mb-6 flex flex-wrap gap-2">
         <Link
           href="/admin/orders"
-          className={`rounded-full px-4 py-1.5 text-sm ${!status ? "bg-amber-700 text-white" : "bg-stone-100 text-stone-700"}`}
+          className={`rounded-full px-4 py-1.5 text-sm ${!status ? "bg-brand-700 text-white" : "bg-stone-100 text-stone-700"}`}
         >
           الكل
         </Link>
@@ -43,7 +43,7 @@ export default async function AdminOrdersPage({
           <Link
             key={s}
             href={`/admin/orders?status=${s}`}
-            className={`rounded-full px-4 py-1.5 text-sm ${status === s ? "bg-amber-700 text-white" : "bg-stone-100 text-stone-700"}`}
+            className={`rounded-full px-4 py-1.5 text-sm ${status === s ? "bg-brand-700 text-white" : "bg-stone-100 text-stone-700"}`}
           >
             {ORDER_STATUS_LABELS_AR[s]}
           </Link>
@@ -65,7 +65,7 @@ export default async function AdminOrdersPage({
             {orders.map((order) => (
               <tr key={order.id} className="hover:bg-stone-50">
                 <td className="p-4">
-                  <Link href={`/admin/orders/${order.id}`} className="font-mono text-amber-800 hover:underline">
+                  <Link href={`/admin/orders/${order.id}`} className="font-mono text-brand-800 hover:underline">
                     #{order.id.slice(0, 8)}
                   </Link>
                 </td>

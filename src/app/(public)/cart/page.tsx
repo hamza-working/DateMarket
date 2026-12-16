@@ -39,17 +39,17 @@ export default function CartPage() {
                 <Image src={item.image} alt={item.name} fill className="object-cover" />
               </div>
               <div className="flex-1">
-                <Link href={`/products/${item.slug}`} className="font-medium text-stone-900 hover:text-amber-800">
+                <Link href={`/products/${item.slug}`} className="font-medium text-stone-900 hover:text-brand-800">
                   {item.name}
                 </Link>
                 <p className="text-sm text-stone-500">{item.weight}</p>
-                <p className="mt-1 font-semibold text-amber-800">{formatMoney(item.price)}</p>
+                <p className="mt-1 font-semibold text-brand-800">{formatMoney(item.price)}</p>
               </div>
               <div className="flex items-center rounded-full border border-stone-300">
                 <button
                   aria-label="إنقاص الكمية"
                   onClick={() => updateQuantity(item.productId, item.quantity - 1)}
-                  className="flex h-9 w-9 items-center justify-center text-stone-600 hover:text-amber-800"
+                  className="flex h-9 w-9 items-center justify-center text-stone-600 hover:text-brand-800"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -58,7 +58,7 @@ export default function CartPage() {
                   aria-label="زيادة الكمية"
                   disabled={item.quantity >= item.maxStock}
                   onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                  className="flex h-9 w-9 items-center justify-center text-stone-600 hover:text-amber-800 disabled:opacity-40"
+                  className="flex h-9 w-9 items-center justify-center text-stone-600 hover:text-brand-800 disabled:opacity-40"
                 >
                   <Plus className="h-4 w-4" />
                 </button>

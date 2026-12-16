@@ -230,3 +230,15 @@ model OrderItem {
 // Payment(id, orderId, provider, status, reference, amount)
 // Wishlist(id, userId, productId)
 // ---------------------------------------------------------------------------
+
+
+// ---------------------------------------------------------------------------
+// Newsletter
+// ---------------------------------------------------------------------------
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  locale    String   @default("ar")
+  createdAt DateTime @default(now())
+}

@@ -43,7 +43,7 @@ export default async function AdminDashboardPage() {
                 product ? (
                   <li key={product.id} className="flex items-center justify-between py-3">
                     <span className="text-sm text-stone-700">{product.name}</span>
-                    <span className="text-sm font-medium text-amber-800">{quantitySold} وحدة</span>
+                    <span className="text-sm font-medium text-brand-800">{quantitySold} وحدة</span>
                   </li>
                 ) : null
               )}
@@ -59,7 +59,7 @@ export default async function AdminDashboardPage() {
             <ul className="flex flex-col divide-y divide-stone-100">
               {stats.lowStockProducts.map((p) => (
                 <li key={p.id} className="flex items-center justify-between py-3">
-                  <Link href={`/admin/products/${p.id}/edit`} className="text-sm text-stone-700 hover:text-amber-800">
+                  <Link href={`/admin/products/${p.id}/edit`} className="text-sm text-stone-700 hover:text-brand-800">
                     {p.name}
                   </Link>
                   <span className="text-sm font-medium text-orange-700">{p.stock} متبقي</span>

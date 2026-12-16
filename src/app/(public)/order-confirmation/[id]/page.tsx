@@ -29,7 +29,7 @@ export default async function OrderConfirmationPage({
       <div className="mt-8 rounded-2xl border border-stone-200 bg-white p-6">
         <div className="mb-4 flex items-center justify-between">
           <span className="text-sm text-stone-500">الحالة</span>
-          <span className="text-sm font-medium text-amber-800">
+          <span className="text-sm font-medium text-brand-800">
             {ORDER_STATUS_LABELS_AR[order.status]}
           </span>
         </div>

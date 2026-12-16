@@ -12,7 +12,7 @@ export default function LoginPage() {
       <LoginForm />
       <p className="mt-6 text-center text-sm text-stone-500">
         ليس لديك حساب؟{" "}
-        <Link href="/register" className="font-medium text-amber-800 hover:underline">
+        <Link href="/register" className="font-medium text-brand-800 hover:underline">
           إنشاء حساب جديد
         </Link>
       </p>

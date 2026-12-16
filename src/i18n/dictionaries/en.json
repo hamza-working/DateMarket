@@ -7,30 +7,104 @@
     "login": "Log in",
     "register": "Sign up",
     "logout": "Log out",
-    "admin": "Dashboard"
+    "admin": "Dashboard",
+    "categories": "Categories",
+    "about": "About",
+    "contact": "Contact",
+    "search": "Search",
+    "searchPlaceholder": "Search dates…",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "mainNavigation": "Main navigation",
+    "skipToContent": "Skip to main content",
+    "language": "Language",
+    "brandAlt": "DateMarket — Home"
   },
   "home": {
     "hero": {
-      "title": "Discover the authentic taste of Moroccan dates",
-      "subtitle": "Carefully selected Moroccan dates, delivered to your door.",
-      "shopNow": "Shop now",
-      "discoverProducts": "Discover our products"
+      "eyebrow": "Selected Moroccan dates",
+      "title": "Discover the natural sweetness of authentic Moroccan dates",
+      "description": "Moroccan dates chosen with care, of exceptional quality, delivered to your door.",
+      "ctaPrimary": "Explore our collection",
+      "ctaSecondary": "Discover our story",
+      "imageAlt": "A glossy Medjool date on a wooden spoon"
     },
-    "featured": { "title": "Featured products" },
-    "categories": { "title": "Date categories" },
-    "whyUs": {
-      "title": "Why choose us",
-      "quality": "Selected quality",
-      "moroccan": "Moroccan products",
-      "packaging": "Careful packaging",
-      "delivery": "Reliable delivery"
+    "trust": [
+      {
+        "title": "Cash on delivery",
+        "text": "You pay only when your order arrives."
+      },
+      {
+        "title": "Free delivery",
+        "text": "From {amount}; delivery fees are shown before you confirm."
+      },
+      {
+        "title": "Order tracking",
+        "text": "Follow the status of every order from your account."
+      },
+      {
+        "title": "Direct contact",
+        "text": "Our team is reachable by phone and email."
+      }
+    ],
+    "featured": {
+      "title": "Featured products",
+      "subtitle": "A selection from our collection.",
+      "viewAll": "View all products"
     },
-    "testimonials": { "title": "Customer reviews" },
+    "categories": {
+      "title": "Shop by category",
+      "subtitle": "From Moroccan dates to well-known international varieties."
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Dates: simple taste, deep tradition",
+      "text1": "DateMarket is an online store dedicated to dates. It offers Moroccan dates alongside selected international varieties, with clear descriptions and transparent prices.",
+      "text2": "Our aim is to make buying dates easy and trustworthy: clear photos, accurate weight and packaging details, and a simple order delivered to your home.",
+      "cta": "Learn more about us",
+      "imageAlt": "A date palm grove"
+    },
+    "why": {
+      "title": "Why DateMarket",
+      "items": [
+        {
+          "title": "Selected quality",
+          "text": "We choose our varieties with care before listing them."
+        },
+        {
+          "title": "Moroccan products",
+          "text": "A range of Moroccan dates alongside international varieties."
+        },
+        {
+          "title": "Careful packaging",
+          "text": "Orders are prepared with care before they are sent."
+        },
+        {
+          "title": "Reliable delivery",
+          "text": "Delivery fees are shown transparently before you confirm."
+        }
+      ]
+    },
+    "promo": {
+      "title": "Free delivery from {amount}",
+      "text": "Add your favourites to the cart and free delivery applies automatically once you reach this amount.",
+      "cta": "Start shopping"
+    },
+    "testimonials": {
+      "title": "Customer reviews",
+      "subtitle": "What our customers say about their experience."
+    },
     "newsletter": {
-      "title": "Subscribe to our newsletter",
-      "subtitle": "Be the first to know about offers and new products",
-      "placeholder": "Your email",
-      "submit": "Subscribe"
+      "title": "Join our newsletter",
+      "text": "Be the first to hear about new products and offers.",
+      "label": "Email address",
+      "placeholder": "Your email address",
+      "button": "Subscribe",
+      "sending": "Subscribing…",
+      "success": "Thank you! You are subscribed.",
+      "already": "This email is already subscribed. Thank you!",
+      "invalid": "Please enter a valid email address.",
+      "error": "We could not complete your subscription. Please try again later."
     }
   },
   "products": {
@@ -41,7 +115,8 @@
     "weight": "Weight",
     "relatedProducts": "Related products",
     "description": "Description",
-    "reviews": "Reviews"
+    "reviews": "Reviews",
+    "addedToCart": "“{name}” was added to your cart"
   },
   "cart": {
     "title": "Shopping cart",
@@ -79,5 +154,140 @@
     "generic": "Something went wrong. Please try again.",
     "notFound": "Page not found",
     "unauthorized": "Please log in to continue"
+  },
+  "announcement": {
+    "freeDelivery": "Free delivery from {amount}",
+    "cod": "Cash on delivery"
+  },
+  "origin": {
+    "MOROCCAN": "Moroccan dates",
+    "INTERNATIONAL": "International dates"
+  },
+  "footer": {
+    "tagline": "An online store specialised in Moroccan dates and selected international varieties, with cash on delivery.",
+    "explore": "Explore",
+    "help": "Help",
+    "contact": "Contact us",
+    "payment": "Cash on delivery",
+    "followUs": "Follow us",
+    "rights": "All rights reserved.",
+    "trackOrder": "Track my order"
+  },
+  "pages": {
+    "common": {
+      "home": "Home"
+    },
+    "about": {
+      "title": "About us",
+      "description": "Get to know DateMarket, the online store dedicated to dates.",
+      "intro": "DateMarket is an online dates store bringing together Moroccan and selected international varieties.",
+      "sections": [
+        {
+          "h": "What we offer",
+          "p": "Majhoul, Bouslikhn, Boufeggous and other Moroccan varieties, plus international varieties such as Khalas and Ajwa. Every product shows a clear description, weight and price."
+        },
+        {
+          "h": "Our approach",
+          "p": "We believe in transparency: prices in Moroccan dirhams, delivery fees shown before you confirm, and cash on delivery."
+        },
+        {
+          "h": "Get in touch",
+          "p": "We are happy to answer your questions about products and orders by phone or email."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact us",
+      "description": "How to reach the DateMarket team.",
+      "intro": "For any question about our products or your orders, reach us through one of the options below.",
+      "sections": [],
+      "phone": "Phone",
+      "email": "Email",
+      "city": "City"
+    },
+    "shipping": {
+      "title": "Delivery information",
+      "description": "Delivery fees and payment method at DateMarket.",
+      "intro": "We show you the delivery cost before you confirm your order.",
+      "sections": [
+        {
+          "h": "Delivery fees",
+          "p": "The delivery fee is {fee}. Delivery is free when the products total reaches {threshold} or more. The final amount appears in your cart and at checkout."
+        },
+        {
+          "h": "Payment",
+          "p": "Cash on delivery: you pay for your order when it arrives."
+        },
+        {
+          "h": "Delivery times",
+          "p": "To ask about delivery times to your city, contact us by phone or email."
+        }
+      ]
+    },
+    "returns": {
+      "title": "Returns policy",
+      "description": "How we handle returns and order issues.",
+      "intro": "Dates are a food product, so we review each situation individually.",
+      "sections": [
+        {
+          "h": "Damaged or incorrect item",
+          "p": "Contact us as soon as possible with your order number and a photo of the product, and we will review the situation with you."
+        },
+        {
+          "h": "Cancelling an order",
+          "p": "You can contact us to cancel your order before it ships. Your order status is visible in your account."
+        },
+        {
+          "h": "Reaching us",
+          "p": "Use the “Contact us” page to reach us by phone or email."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "How DateMarket handles your personal data.",
+      "intro": "We collect the minimum data needed to process your orders and manage your account.",
+      "sections": [
+        {
+          "h": "Data we collect",
+          "p": "Name, email, phone number, delivery address and order details when you create an account or place an order, plus your email if you subscribe to the newsletter."
+        },
+        {
+          "h": "Passwords and payment",
+          "p": "Passwords are stored in hashed form using a secure algorithm and never in plain text. Payment is on delivery, so we do not collect bank card data."
+        },
+        {
+          "h": "Cookies and storage",
+          "p": "We use a session cookie to keep you signed in, a cookie to remember your language, and your browser’s storage to keep your cart. The site currently uses no third-party tracking or advertising tools."
+        },
+        {
+          "h": "Your rights",
+          "p": "You can ask to access, correct or delete your data by emailing the address shown on the “Contact us” page."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms and conditions",
+      "description": "Terms for using the DateMarket store and placing orders.",
+      "intro": "By using the site and placing an order, you agree to the following terms.",
+      "sections": [
+        {
+          "h": "Prices and availability",
+          "p": "Prices are in Moroccan dirhams. Prices and stock are verified on the server when an order is created, and a product may not be available in the quantity requested."
+        },
+        {
+          "h": "Orders and payment",
+          "p": "An order is created when you complete checkout and is paid on delivery. Its status moves from “Pending” to “Delivered” and is shown in your account."
+        },
+        {
+          "h": "Your account",
+          "p": "You are responsible for keeping your login details confidential. We may suspend accounts that are misused."
+        },
+        {
+          "h": "Changes",
+          "p": "We may update these terms from time to time; the version published on this page applies."
+        }
+      ]
+    }
   }
 }

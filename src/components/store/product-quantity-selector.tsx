@@ -30,7 +30,7 @@ export function ProductQuantitySelector({
             aria-label="إنقاص الكمية"
             disabled={!inStock}
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-            className="flex h-10 w-10 items-center justify-center text-stone-600 hover:text-amber-800 disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center text-stone-600 hover:text-brand-800 disabled:opacity-40"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -42,7 +42,7 @@ export function ProductQuantitySelector({
             aria-label="زيادة الكمية"
             disabled={!inStock}
             onClick={() => setQuantity((q) => Math.min(product.maxStock, q + 1))}
-            className="flex h-10 w-10 items-center justify-center text-stone-600 hover:text-amber-800 disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center text-stone-600 hover:text-brand-800 disabled:opacity-40"
           >
             <Plus className="h-4 w-4" />
           </button>

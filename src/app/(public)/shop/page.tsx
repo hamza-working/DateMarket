@@ -5,7 +5,11 @@ import { ShopFilters } from "@/components/store/shop-filters";
 import { Pagination } from "@/components/store/pagination";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "المتجر" };
+export const metadata: Metadata = {
+  title: "المتجر",
+  description: "تسوّق التمور المغربية وأصنافاً دولية مختارة، مع الدفع عند الاستلام.",
+  alternates: { canonical: "/shop" },
+};
 
 export default async function ShopPage({
   searchParams,
@@ -22,7 +26,7 @@ export default async function ShopPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="mb-8 text-3xl font-bold text-stone-900">المتجر</h1>
+      <h1 className="font-display mb-8 text-3xl font-semibold text-brand-900">المتجر</h1>
 
       <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
         <aside className="rounded-2xl border border-stone-200 bg-white p-5 h-fit lg:sticky lg:top-24">

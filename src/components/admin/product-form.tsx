@@ -94,7 +94,7 @@ export function ProductForm({
           required
           rows={4}
           defaultValue={initialValues?.description}
-          className="w-full rounded-lg border border-stone-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600"
+          className="w-full rounded-lg border border-stone-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600"
         />
         {errors.description?.map((e) => <p key={e} className="mt-1 text-xs text-red-600">{e}</p>)}
       </div>
@@ -137,11 +137,11 @@ export function ProductForm({
 
       <div className="flex gap-6">
         <label className="flex items-center gap-2 text-sm text-stone-700">
-          <input type="checkbox" name="featured" defaultChecked={initialValues?.featured} className="h-4 w-4 rounded border-stone-300 text-amber-700" />
+          <input type="checkbox" name="featured" defaultChecked={initialValues?.featured} className="h-4 w-4 rounded border-stone-300 text-brand-700" />
           منتج مميز
         </label>
         <label className="flex items-center gap-2 text-sm text-stone-700">
-          <input type="checkbox" name="active" defaultChecked={initialValues?.active ?? true} className="h-4 w-4 rounded border-stone-300 text-amber-700" />
+          <input type="checkbox" name="active" defaultChecked={initialValues?.active ?? true} className="h-4 w-4 rounded border-stone-300 text-brand-700" />
           نشط (ظاهر فالمتجر)
         </label>
       </div>
