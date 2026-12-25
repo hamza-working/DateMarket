@@ -1,0 +1,99 @@
+/*
+ * Full-screen story sections. Their motion is driven by the scroll position through CSS
+ * scroll-driven animations (no scroll listeners). Browsers without support, and visitors who
+ * prefer reduced motion, get exactly the same content as a static page.
+ */
+.journey-scene {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  overflow: hidden;
+}
+
+.journey-bg {
+  position: absolute;
+  inset: -12% 0;
+  z-index: -2;
+  will-change: transform;
+}
+
+.journey-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgb(31 18 9 / 0.78), rgb(31 18 9 / 0.15) 60%, rgb(31 18 9 / 0.35)),
+    linear-gradient(to right, rgb(31 18 9 / 0.5), transparent 75%);
+}
+
+[dir="rtl"] .journey-veil {
+  background:
+    linear-gradient(to top, rgb(31 18 9 / 0.78), rgb(31 18 9 / 0.15) 60%, rgb(31 18 9 / 0.35)),
+    linear-gradient(to left, rgb(31 18 9 / 0.5), transparent 75%);
+}
+
+/* White text sits on bright sky and sunlight: a soft shadow keeps it readable (WCAG contrast). */
+.journey-scene .journey-reveal {
+  text-shadow: 0 2px 18px rgb(20 10 4 / 0.55);
+}
+.journey-scene.bg-cream .journey-reveal,
+.journey-scene.bg-palm-900 .journey-reveal {
+  text-shadow: none;
+}
+
+@media (max-width: 767px) {
+  /* On phones the title sits over bright areas, so the whole frame gets a stronger veil. */
+  .journey-veil,
+  [dir="rtl"] .journey-veil {
+    background: linear-gradient(to bottom, rgb(31 18 9 / 0.55), rgb(31 18 9 / 0.38) 45%, rgb(31 18 9 / 0.72));
+  }
+}
+
+@keyframes journey-drift {
+  from { transform: translate3d(0, -6%, 0) scale(1.08); }
+  to   { transform: translate3d(0, 6%, 0) scale(1.14); }
+}
+
+/* The "camera" moves in on the subject while the scene crosses the screen. */
+@keyframes journey-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.55); }
+}
+
+@keyframes journey-reveal {
+  from { opacity: 0; transform: translate3d(0, 32px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journey-bg {
+      animation: journey-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .journey-zoom .journey-bg {
+      animation-name: journey-zoom;
+    }
+    .journey-reveal {
+      animation: journey-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  /* Lighter motion on phones: no extra zoom. */
+  .journey-zoom .journey-bg {
+    animation-name: journey-drift;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.journey-scene) {
+    scroll-behavior: smooth;
+  }
+}

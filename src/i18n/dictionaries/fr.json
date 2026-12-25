@@ -289,5 +289,93 @@
         }
       ]
     }
+  },
+  "journey": {
+    "progressLabel": "Progression du voyage",
+    "scrollHint": "Faites défiler",
+    "scenes": {
+      "oasis": {
+        "kicker": "Scène 1 · L'oasis",
+        "title": "Chaque datte a son histoire.",
+        "body": "Le voyage commence dans les palmeraies des oasis du Maroc : Tafilalet, Erfoud, vallée du Drâa et Zagora."
+      },
+      "heritage": {
+        "kicker": "Scène 2 · Le patrimoine",
+        "title": "Enracinée dans le patrimoine marocain.",
+        "body": "Le palmier accompagne depuis des générations la vie des oasis du sud du Maroc : de l'ombre pour les cultures, une saison de récolte, une tradition partagée."
+      },
+      "harvest": {
+        "kicker": "Scène 3 · La récolte",
+        "title": "De la nature, avec soin.",
+        "body": "Les dattes mûrissent en régimes, haut dans le palmier, et se cueillent régime après régime."
+      },
+      "varieties": {
+        "kicker": "Scène 4 · Variétés marocaines",
+        "title": "Découvrez la diversité des dattes marocaines.",
+        "body": "Six variétés marocaines, chacune présentée avec son origine."
+      },
+      "world": {
+        "kicker": "Scène 5 · Au-delà du Maroc",
+        "title": "Un monde de saveurs.",
+        "body": "Des variétés internationales bien connues, présentées à part des dattes marocaines, avec leur pays d'origine."
+      },
+      "quality": {
+        "kicker": "Scène 6 · La qualité",
+        "title": "Chaque détail compte.",
+        "body": "Le tri, le soin dans la manipulation et l'emballage font ce qui arrive sur votre table."
+      },
+      "table": {
+        "kicker": "Scène 7 · La table",
+        "title": "De l'oasis à votre table.",
+        "body": "Commencez par découvrir toute la collection."
+      }
+    },
+    "sceneLabels": {
+      "oasis": "L'oasis",
+      "heritage": "Patrimoine",
+      "harvest": "Récolte",
+      "varieties": "Variétés marocaines",
+      "world": "Saveurs du monde",
+      "quality": "Qualité",
+      "table": "La table"
+    },
+    "alt": {
+      "oasis": "Illustration d'une palmeraie au coucher du soleil",
+      "heritage": "Illustration d'un ksar en pisé aux tours crénelées, au crépuscule, entouré de palmiers",
+      "harvest": "Illustration d'un régime de dattes suspendu au palmier",
+      "quality": "Illustration de dattes brillantes sur une table en bois",
+      "table": "Illustration d'un plateau en laiton rempli de dattes devant un mur à motifs de zellige"
+    },
+    "majhoulNote": "Chaque variété est présentée avec son origine : le Majhoul cultivé au Maroc n'est jamais confondu avec la Medjool importée.",
+    "alsoWritten": "Aussi écrit",
+    "originLabel": "Origine",
+    "badges": {
+      "moroccan": "Marocaine",
+      "imported": "Importée"
+    },
+    "countries": {
+      "MA": "Maroc",
+      "DZ": "Algérie",
+      "TN": "Tunisie",
+      "SA": "Arabie saoudite",
+      "IR": "Iran",
+      "IQ": "Irak"
+    },
+    "shopCategories": "Dans notre boutique",
+    "cta": {
+      "primary": "Explorer nos dattes",
+      "secondary": "À propos"
+    },
+    "sound": {
+      "enable": "Activer les effets sonores",
+      "disable": "Désactiver les effets sonores"
+    },
+    "metaTitle": "Le voyage de la datte — De l'oasis à votre table",
+    "metaDescription": "Un voyage visuel à travers les oasis du Maroc : des palmeraies du Tafilalet et d'Erfoud aux variétés de dattes marocaines et du monde.",
+    "banner": {
+      "eyebrow": "Le voyage de la datte",
+      "title": "De l'oasis à votre table",
+      "cta": "Commencer le voyage"
+    }
   }
 }

@@ -289,5 +289,93 @@
         }
       ]
     }
+  },
+  "journey": {
+    "progressLabel": "Journey progress",
+    "scrollHint": "Scroll down",
+    "scenes": {
+      "oasis": {
+        "kicker": "Scene 1 · The Oasis",
+        "title": "Every Date Has a Story.",
+        "body": "The journey begins in the palm groves of Morocco's oases: Tafilalet, Erfoud, the Drâa Valley and Zagora."
+      },
+      "heritage": {
+        "kicker": "Scene 2 · The Heritage",
+        "title": "Rooted in Moroccan Heritage.",
+        "body": "For generations the palm has shaped oasis life in southern Morocco: shade for crops, a harvest season, a shared tradition."
+      },
+      "harvest": {
+        "kicker": "Scene 3 · The Harvest",
+        "title": "From Nature, With Care.",
+        "body": "Dates ripen in clusters high on the palm and are gathered cluster by cluster."
+      },
+      "varieties": {
+        "kicker": "Scene 4 · Moroccan Varieties",
+        "title": "Discover the Diversity of Moroccan Dates.",
+        "body": "Six Moroccan varieties, each shown with its origin."
+      },
+      "world": {
+        "kicker": "Scene 5 · Beyond Morocco",
+        "title": "A World of Flavors.",
+        "body": "Well-known international varieties, shown apart from Moroccan dates, with their country of origin."
+      },
+      "quality": {
+        "kicker": "Scene 6 · Quality",
+        "title": "Every Detail Matters.",
+        "body": "Sorting, careful handling and packaging shape what reaches your table."
+      },
+      "table": {
+        "kicker": "Scene 7 · The Table",
+        "title": "From the Oasis to Your Table.",
+        "body": "Begin by exploring the full collection."
+      }
+    },
+    "sceneLabels": {
+      "oasis": "The Oasis",
+      "heritage": "Heritage",
+      "harvest": "Harvest",
+      "varieties": "Moroccan varieties",
+      "world": "World of flavors",
+      "quality": "Quality",
+      "table": "The table"
+    },
+    "alt": {
+      "oasis": "Illustration of a palm grove at golden hour",
+      "heritage": "Illustration of an earthen ksar with towers at dusk among palms",
+      "harvest": "Illustration of a date cluster hanging from the palm",
+      "quality": "Illustration of glossy dates on a wooden table",
+      "table": "Illustration of a brass tray of dates in front of a zellige-patterned wall"
+    },
+    "majhoulNote": "Every variety is shown with its origin: Majhoul grown in Morocco is never mixed up with imported Medjool.",
+    "alsoWritten": "Also written",
+    "originLabel": "Origin",
+    "badges": {
+      "moroccan": "Moroccan",
+      "imported": "Imported"
+    },
+    "countries": {
+      "MA": "Morocco",
+      "DZ": "Algeria",
+      "TN": "Tunisia",
+      "SA": "Saudi Arabia",
+      "IR": "Iran",
+      "IQ": "Iraq"
+    },
+    "shopCategories": "In our shop",
+    "cta": {
+      "primary": "Explore Our Dates",
+      "secondary": "About us"
+    },
+    "sound": {
+      "enable": "Turn sound effects on",
+      "disable": "Turn sound effects off"
+    },
+    "metaTitle": "The Journey of a Date — From the Oasis to Your Table",
+    "metaDescription": "A visual journey through Morocco's oases: from the palm groves of Tafilalet and Erfoud to Moroccan and international date varieties.",
+    "banner": {
+      "eyebrow": "The journey of a date",
+      "title": "From the Oasis to Your Table",
+      "cta": "Start the journey"
+    }
   }
 }

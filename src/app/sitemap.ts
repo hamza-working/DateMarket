@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: baseUrl, lastModified: new Date(), priority: 1 },
     { url: `${baseUrl}/shop`, lastModified: new Date(), priority: 0.9 },
+    { url: `${baseUrl}/world`, lastModified: new Date(), priority: 0.7 },
     ...INFO_PAGES.map((page) => ({
       url: `${baseUrl}/${page}`,
       lastModified: new Date(),

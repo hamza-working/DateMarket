@@ -1,0 +1,34 @@
+/* Pinned stage for the scroll fly-through. All motion is written by scroll-world.tsx as inline transforms. */
+.world-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.world-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(20 10 4 / 0.72), rgb(20 10 4 / 0.12) 55%, rgb(20 10 4 / 0.38)),
+    linear-gradient(to right, rgb(20 10 4 / 0.45), transparent 75%);
+}
+
+[dir="rtl"] .world-veil {
+  background:
+    linear-gradient(to top, rgb(20 10 4 / 0.72), rgb(20 10 4 / 0.12) 55%, rgb(20 10 4 / 0.38)),
+    linear-gradient(to left, rgb(20 10 4 / 0.45), transparent 75%);
+}
+
+.world-text {
+  text-shadow: 0 2px 18px rgb(20 10 4 / 0.55);
+  will-change: transform, opacity;
+}
+
+@media (max-width: 767px) {
+  .world-veil,
+  [dir="rtl"] .world-veil {
+    background: linear-gradient(to bottom, rgb(20 10 4 / 0.55), rgb(20 10 4 / 0.35) 45%, rgb(20 10 4 / 0.72));
+  }
+}

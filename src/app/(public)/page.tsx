@@ -5,6 +5,7 @@ import { ArrowRight, Banknote, Package, PackageCheck, Phone, ShieldCheck, TreePa
 import { getFeaturedProducts, getCategories } from "@/lib/services/product-service";
 import { ProductCard } from "@/components/store/product-card";
 import { NewsletterForm } from "@/components/home/newsletter-form";
+import { HeroVisual } from "@/components/home/hero-visual";
 import { MoroccanPattern } from "@/components/brand/moroccan-pattern";
 import { FREE_DELIVERY_THRESHOLD } from "@/lib/constants";
 import { SITE } from "@/lib/site-config";
@@ -114,22 +115,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="animate-fade-up relative mx-auto w-full max-w-[15rem] sm:max-w-sm" style={{ animationDelay: "160ms" }}>
-            <div
-              className="absolute -inset-3 rounded-t-[999px] rounded-b-[2rem] border border-gold-400/60"
-              aria-hidden="true"
-            />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl border-8 border-white shadow-lift">
-              <Image
-                src={HERO_IMAGE}
-                alt={h.hero.imageAlt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 380px, 80vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+          <HeroVisual src={HERO_IMAGE} alt={h.hero.imageAlt} />
         </div>
       </section>
 
@@ -247,6 +233,23 @@ export default async function HomePage() {
           >
             {h.story.cta}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Cinematic journey: entry point to /journey */}
+      <section className="bg-palm-900 text-ivory">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-8">
+          <div>
+            <p className="mb-2 text-sm font-semibold tracking-wide text-gold-300">{dict.journey.banner.eyebrow}</p>
+            <h2 className="font-display text-3xl font-semibold sm:text-4xl">{dict.journey.banner.title}</h2>
+          </div>
+          <Link
+            href="/journey"
+            className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-7 py-3.5 font-semibold text-brand-950 transition-colors hover:bg-gold-300"
+          >
+            {dict.journey.banner.cta}
+            <ArrowRight className="size-5 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
       </section>
